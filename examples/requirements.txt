@@ -19,8 +19,8 @@ matplotlib==3.11.2
 mcp==2.3.0
 mcp-types==2.3.0
 numpy==2.5.5
-opentelemetry-api==1.45.3
-opentelemetry-sdk==1.45.3
+opentelemetry-api==1.46.1
+opentelemetry-sdk==1.46.1
 opentelemetry-semantic-conventions==0.66b3
 packaging==26.4
 pillow==13.0.0
