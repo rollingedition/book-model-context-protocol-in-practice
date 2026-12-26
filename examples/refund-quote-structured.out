@@ -4,5 +4,5 @@ amount: 180.00
 within limit: False
 quote lifetime minutes: 15
 text block is the same JSON: True
-bare output schema: {"properties": {"result": {"title": "Result", "type": "string"}}, "required": ["result"], "title": "refund_amountOutput", "type": "object"}
+bare output schema: {"properties": {"result": {"type": "string"}}, "required": ["result"], "type": "object"}
 bare structured content: {"result": "180.00"}
