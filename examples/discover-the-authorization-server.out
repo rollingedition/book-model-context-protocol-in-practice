@@ -1,6 +1,5 @@
 status: 401
-challenge parameters: error, error_description, resource_metadata
-challenge error: invalid_token
+challenge parameters: resource_metadata
 resource metadata path: /.well-known/oauth-protected-resource/mcp
 authorization servers: 1
 scopes_supported: orders:read stock:read

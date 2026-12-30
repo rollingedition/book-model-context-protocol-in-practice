@@ -28,3 +28,7 @@ say = "The code tries the 2025 server's setup lines on S D K two point x. Import
 
 [examples.serve-two-revisions]
 say = "The code serves the ported server's app as replica a, recording every H T T P exchange, and a second copy as replica b. A client in the default mode and a client in legacy mode each quote a refund above the policy limit and issue it on replica a, with a scripted lead saying yes. The default client settles on {{out:serve-two-revisions:auto revision}}, gets session header {{out:serve-two-revisions:auto session header}}, and its question comes as {{out:serve-two-revisions:auto question came as}}. The legacy client settles on {{out:serve-two-revisions:legacy revision}}, gets session header {{out:serve-two-revisions:legacy session header}}, and its question comes as {{out:serve-two-revisions:legacy question came as}}. The default client's refund ends {{out:serve-two-revisions:auto refund}}, and the legacy client's ends {{out:serve-two-revisions:legacy refund}}. The 2025 client's session I D works on replica a, which answers with status {{out:serve-two-revisions:2025 session on replica a}}, and fails on replica b, which answers with status {{out:serve-two-revisions:2025 session on replica b}}."
+
+[terms]
+"BrowserAuth" = "browser auth"
+"OAuthApp" = "oh auth app"

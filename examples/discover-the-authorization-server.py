@@ -1,5 +1,5 @@
 """Protect the shop's server with OAuth, then follow its 401 to the authorization server, as a client does. The point
-rests on the challenge's error line and on the PKCE methods line; the asserts check the rest of the chain."""
+rests on the challenge's parameters and on the PKCE methods line; the asserts check the rest of the chain."""
 from urllib.parse import urlsplit
 
 import httpx2
@@ -23,7 +23,7 @@ with auth_server.serve() as issuer, auth_server.serve_built(protected(issuer.url
     # [7:] drops the scheme, "Bearer ", which is 7 characters; the values that follow are quoted
     challenge = dict(part.split("=", 1) for part in first.headers["www-authenticate"][7:].split(", "))
     print("challenge parameters:", ", ".join(challenge))
-    print("challenge error:", challenge["error"].strip('"'))
+    assert "error" not in challenge                                             # RFC 6750: no error code, as no token was sent
     metadata_url = challenge["resource_metadata"].strip('"')
     print("resource metadata path:", urlsplit(metadata_url).path)
     resource = httpx2.get(metadata_url).json()

@@ -3,10 +3,10 @@ api call round trips: 1
 api call bytes: 591
 mcp auto setup request count: 2
 mcp auto setup requests: server/discover, tools/list
-mcp auto setup bytes: 2157
+mcp auto setup bytes: 2102
 mcp pinned setup request count: 1
 mcp pinned setup requests: tools/list
-mcp pinned setup bytes: 1147
+mcp pinned setup bytes: 1092
 mcp tool call round trips: 1
-mcp tool call bytes: 1357
-tool call bytes per api call byte: 2.3
+mcp tool call bytes: 1262
+tool call bytes per api call byte: 2.1

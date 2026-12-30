@@ -44,7 +44,7 @@
   "result": {
     "content": [
       {
-        "text": "{\n  \"order_id\": \"O-2476\",\n  \"customer_id\": \"C-0…",
+        "text": "{\"order_id\":\"O-2476\",\"customer_id\":\"C-0127\",\"st…",
         "type": "text"
       }
     ],

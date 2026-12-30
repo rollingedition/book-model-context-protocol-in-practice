@@ -61,7 +61,7 @@ description: Use when designing, building, securing, testing or running Model Co
 **Pitfalls:**
 - A read of a user's data with a `public` scope can reach another user's cache.
 - A client can watch a resource it isn't allowed to read. Gate the watch filter.
-- The SDK answers a bad prompt argument with an internal error unless you raise `INVALID_PARAMS`.
+- A prompt that raises anything but `MCPError` gives the host an internal error.
 
 ## Ask the user mid-call without holding the connection
 
@@ -116,7 +116,7 @@ description: Use when designing, building, securing, testing or running Model Co
 
 1. Give each protected server `AuthSettings` with its endpoint URL as `resource_server_url`, and the smallest `required_scopes` every request needs. Test the chain with one request that has no token. Expect 401 and a `resource_metadata` URL ([Find the authorization server from the resource](#protected-resource-metadata)).
 2. Give each host one Client ID Metadata Document at a stable `https://` URL, with no secret, passed as `client_metadata_url` ([Identify the client with a metadata document](#client-id-metadata-documents)).
-3. Let `OAuthClientProvider` run the flow, and refuse an authorization server whose metadata doesn't list `S256` ([Get a token with PKCE](#authorization-code-with-pkce)).
+3. Refuse an authorization server whose metadata doesn't list `S256`. The SDK's `BrowserAuth` and `OAuthApp` do; the deprecated `OAuthClientProvider` doesn't ([Get a token with PKCE](#authorization-code-with-pkce)).
 4. Set `validate_token_resource=True`, fill `AccessToken.resource` from the token's `aud`, and treat an `MCPDeprecationWarning` from `AuthSettings` as a failed deployment ([Bind each token to one server](#token-audience)).
 5. Send `iss` from every authorization server you run, and advertise it. Keep the SDK's issuer check in the host ([Validate the issuer of each response](#validate-the-issuer)).
 6. Map each tool to its scopes, and answer a missing scope with a 403 `insufficient_scope` challenge ([Scope tools by what the token allows](#scopes-per-tool)).

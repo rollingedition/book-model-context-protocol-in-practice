@@ -1,8 +1,8 @@
 protocol revision: 2026-07-28
 approved: partner 2.0.0, track_parcel
-approved sha256: 4dc3025271528f8c
+approved sha256: c7d32081729dbeeb
 partner 2.1.0, track_parcel: changed
-released sha256: 0cc3d81c42b57e95
+released sha256: 1eca6480dabaf6e9
 fields changed: description
 title the user sees: Track a parcel
 shop's tools: unchanged
