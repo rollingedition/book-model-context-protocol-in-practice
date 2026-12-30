@@ -15,3 +15,6 @@ say = "The code serves each product's stock counts as a resource, kept in the se
 
 [examples.refund-review-prompt]
 say = "The code defines a prompt, review refund, with two arguments, an order ID and an amount. It checks both formats, looks the order up through the shop's API, and returns two user messages: the refund policy as an embedded resource, then the order with the review's questions. A client fills it in for order O-1145 and an amount of 343.49. Message one is {{out:refund-review-prompt:message 1}}, and message two is {{out:refund-review-prompt:message 2}}. A path given as the order ID fails with the prompt's own message. A missing amount and a misspelled prompt name fail with the same code, and the SDK's own messages say which mistake was made."
+
+[terms]
+"{'amount'}" = "amount"

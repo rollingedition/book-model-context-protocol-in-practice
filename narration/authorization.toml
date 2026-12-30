@@ -20,3 +20,8 @@ say = "The code signs a token with orders read and stock read and lists the shop
 
 [examples.step-up-for-refunds]
 say = "The code has two users refund order O-1004 through the SDK's client, a refund of {{out:step-up-for-refunds:lead, quote amount}} euros: a support lead, and a member of the support staff who may grant only the two read scopes. For the lead, the first authorization asks for orders read and stock read. The refund's 403 starts a second, which asks for those two plus refunds write, and the refund's status becomes {{out:step-up-for-refunds:lead, refund status}}. For the other user, the second authorization asks for the same three, the token comes back with only orders read and stock read, and the retried refund fails with a generic error from the server."
+
+[terms]
+"BrowserAuth" = "browser auth"
+"OAuthApp" = "oh auth app"
+"OAuthError" = "oh auth error"

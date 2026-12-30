@@ -18,7 +18,7 @@
   "outputs": [
     "replies.jsonl"
   ],
-  "calls": 102,
+  "calls": 104,
   "queue_complete": true,
   "host": {
     "module": "examples/lib/ticket_host.py",
@@ -228,6 +228,19 @@
         15.3,
         5.6,
         20.1
+      ]
+    },
+    {
+      "batch": 6,
+      "scenario": "queue",
+      "created": "2026-12-30",
+      "calls": 2,
+      "tickets": [
+        "T-0042"
+      ],
+      "seconds_per_call": [
+        86.7,
+        19.6
       ]
     }
   ]
