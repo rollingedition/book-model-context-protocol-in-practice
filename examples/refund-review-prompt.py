@@ -1,5 +1,5 @@
 """Packages a refund review as a prompt, with the refund policy embedded, the order quoted and the arguments checked first.
-The point rests on the two messages, and on the three failures: a bad path gets Invalid Params, while a missing amount and a misspelled name both get an internal error."""
+The point rests on the two messages, and on the three failures: a bad path, a missing amount and a misspelled name all get Invalid Params, the first from the prompt and the others from the SDK."""
 import asyncio
 import json
 import re
