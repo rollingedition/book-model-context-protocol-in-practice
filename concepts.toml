@@ -70,6 +70,8 @@ example = "list-what-the-server-offers"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/ai-agents/mcp-client"]
+part-of = ["host"]
+prerequisite-of = ["elicitation"]
 
 [[concepts]]
 id = "server"
@@ -81,6 +83,7 @@ example = "list-what-the-server-offers"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/ai-agents/mcp-server"]
+prerequisite-of = ["client", "artificial-intelligence/token-passthrough"]
 
 [[concepts]]
 id = "capability"
@@ -100,7 +103,9 @@ context = "model-context-protocol"
 example = "three-primitives-side-by-side"
 
 [concepts.relations]
-narrower = ["ai-agents/tool", "resource", "prompt"]
+narrower = ["ai-agents/tool", "resource", "prompt", "https://rollingedition.com/concepts/ai-agents/mcp-tool"]
+part-of = ["server"]
+broader = ["capability"]
 
 [[concepts]]
 id = "tool"
@@ -115,6 +120,7 @@ agrees = [{ book = "business-intelligence-with-agents", definition = "A tool is 
 [concepts.relations]
 contrasts-with = ["model-context-protocol/resource"]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/tool"]
+prerequisite-of = ["handle", "tool-execution-error", "model-context-protocol/structured-content", "tool-selection-accuracy", "capability-laundering"]
 
 [[concepts]]
 id = "resource"
@@ -127,6 +133,7 @@ example = "three-primitives-side-by-side"
 
 [concepts.relations]
 contrasts-with = ["ai-agents/tool"]
+prerequisite-of = ["resource-template", "application-driven"]
 
 [[concepts]]
 id = "prompt"
@@ -137,6 +144,9 @@ section = "prompts-user-chooses"
 context = "model-context-protocol"
 example = "three-primitives-side-by-side"
 
+[concepts.relations]
+prerequisite-of = ["argument-completion"]
+
 [[concepts]]
 id = "ttl"
 term = "TTL"
@@ -145,6 +155,9 @@ context = "model-context-protocol"
 definition = "`ttlMs`, how many milliseconds the result stays fresh, like HTTP's `max-age`"
 section = "cache-list-results"
 example = "cache-the-tool-list"
+
+[concepts.relations]
+implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 
 [[concepts]]
 id = "cache-scope"
@@ -155,6 +168,9 @@ definition = "`cacheScope`, either `\"public\"`, which a cache may share across 
 section = "cache-list-results"
 example = "cache-the-tool-list"
 
+[concepts.relations]
+implemented-by = [{ to = "mcp", versions = ">=2.0" }]
+
 # Chapter 03
 
 [[concepts]]
@@ -164,6 +180,9 @@ definition = "Consent is the host asking the user before a call, especially one 
 section = "tasks-not-endpoints"
 context = "ai-agents"
 example = "annotate-the-refund-tool"
+
+[concepts.relations]
+contrasts-with = ["model-context-protocol/elicitation"]
 
 [[concepts]]
 id = "handle"
@@ -211,6 +230,7 @@ example = "annotate-the-refund-tool"
 [concepts.relations]
 part-of = ["ai-agents/tool-definition"]
 same-as = ["https://rollingedition.com/concepts/ai-agents/tool-annotation"]
+contrasts-with = ["https://rollingedition.com/concepts/ai-agents/allow-list"]
 
 [[concepts]]
 id = "read-only-hint"
@@ -283,6 +303,9 @@ definition = "A resource's annotations are three hints the host may use or ignor
 section = "policies-as-resources"
 example = "list-policy-resources"
 
+[concepts.relations]
+part-of = ["resource"]
+
 [[concepts]]
 id = "resource-template"
 term = "resource template"
@@ -291,6 +314,10 @@ definition = "A resource template names many resources with one URI template, wr
 section = "resource-templates"
 example = "order-resource-template"
 
+[concepts.relations]
+prerequisite-of = ["argument-completion"]
+implemented-by = [{ to = "mcp", versions = ">=2.0" }]
+
 [[concepts]]
 id = "argument-completion"
 term = "argument completion"
@@ -298,6 +325,9 @@ context = "model-context-protocol"
 definition = "Argument completion lets the host ask the server for suggestions for an argument of a prompt or a resource template while the user types."
 section = "argument-completion"
 example = "complete-order-ids"
+
+[concepts.relations]
+implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 
 # Chapter 05
 
@@ -312,6 +342,7 @@ example = "elicit-a-refund-reason"
 [concepts.relations]
 narrower = ["form-mode", "url-mode"]
 implemented-by = [{ to = "mcp", versions = ">=2.0" }]
+broader = ["input-request"]
 
 [[concepts]]
 id = "multi-round-trip-request"
@@ -331,6 +362,9 @@ context = "model-context-protocol"
 definition = "The server answers the call with input requests instead of a result, and the client calls again with the answers."
 section = "multi-round-trip-requests"
 example = "refund-asks-to-confirm"
+
+[concepts.relations]
+part-of = ["multi-round-trip-request"]
 
 [[concepts]]
 id = "form-mode"
@@ -353,6 +387,7 @@ example = "elicit-by-url"
 
 [concepts.relations]
 broader = ["elicitation"]
+contrasts-with = ["form-mode"]
 
 [[concepts]]
 id = "request-state"
@@ -361,6 +396,9 @@ context = "model-context-protocol"
 definition = "`requestState` is an opaque string the client must send back."
 section = "return-an-input-request"
 example = "tampered-round-trip-state"
+
+[concepts.relations]
+part-of = ["multi-round-trip-request"]
 
 # Chapter 06
 
@@ -372,6 +410,11 @@ context = "model-context-protocol"
 definition = "The server listens at one HTTP endpoint, and each message a client sends is a POST of its own"
 section = "streamable-http"
 example = "serve-on-loopback"
+
+[concepts.relations]
+part-of = ["artificial-intelligence/mcp-protocol"]
+contrasts-with = ["stdio"]
+implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 
 [[concepts]]
 id = "progress"
@@ -389,6 +432,9 @@ aliases = ["sticky routing"]
 definition = "sticky sessions, which route every request carrying the same `Mcp-Session-Id` to the replica that held the session"
 section = "scale-without-sessions"
 example = "two-replicas-one-client"
+
+[concepts.relations]
+contrasts-with = ["ai-agents/handle"]
 
 [[concepts]]
 id = "dns-rebinding"
@@ -409,6 +455,8 @@ section = "tasks-and-extensions"
 
 [concepts.relations]
 implemented-by = [{ to = "mcp", versions = ">=2.0" }]
+broader = ["capability"]
+prerequisite-of = ["extension-identifier"]
 
 [[concepts]]
 id = "tasks-extension"
@@ -431,6 +479,8 @@ example = "start-a-restock-report"
 
 [concepts.relations]
 contrasts-with = ["progress"]
+part-of = ["tasks-extension"]
+prerequisite-of = ["task-handle", "task-lifetime", "terminal-status"]
 
 [[concepts]]
 id = "task-handle"
@@ -483,6 +533,7 @@ section = "mcp-apps"
 
 [concepts.relations]
 broader = ["extension"]
+contrasts-with = ["elicitation"]
 
 # Chapter 08
 
@@ -492,6 +543,9 @@ term = "authorization server"
 definition = "an authorization server issues the tokens, either beside the MCP server or apart from it"
 section = "authorization"
 example = "discover-the-authorization-server"
+
+[concepts.relations]
+prerequisite-of = ["access-token", "protected-resource-metadata", "client-id-metadata-document", "pkce", "mix-up-attack"]
 
 [[concepts]]
 id = "protected-resource-metadata"
@@ -531,6 +585,9 @@ definition = "In MCP, an access token is a bearer credential, so whoever holds i
 section = "token-audience"
 example = "wrong-audience-rejected"
 
+[concepts.relations]
+prerequisite-of = ["token-passthrough", "step-up", "https://rollingedition.com/concepts/ai-agents/token-audience"]
+
 [[concepts]]
 id = "mix-up-attack"
 term = "mix-up attack"
@@ -565,6 +622,9 @@ definition = "a server accepts a token without checking that it was issued to th
 section = "no-token-passthrough"
 example = "token-passthrough-rejected"
 
+[concepts.relations]
+contrasts-with = ["https://rollingedition.com/concepts/ai-agents/token-audience"]
+
 [[concepts]]
 id = "confused-deputy"
 term = "confused deputy"
@@ -580,6 +640,10 @@ context = "ai-agents"
 definition = "A tool's definition is its server's text that the host passes to the model: its name, description, input schema and annotations."
 section = "tool-poisoning"
 example = "poisoned-description"
+
+[concepts.relations]
+part-of = ["tool"]
+prerequisite-of = ["tool-poisoning", "progressive-discovery"]
 
 [[concepts]]
 id = "tool-poisoning"
@@ -617,6 +681,9 @@ context = "ai-agents"
 definition = "In implicit poisoning, one tool's metadata steers the agent to a different, more privileged tool, and the poisoned tool is never called."
 section = "tool-poisoning"
 
+[concepts.relations]
+broader = ["tool-poisoning"]
+
 [[concepts]]
 id = "capability-laundering"
 term = "capability laundering"
@@ -642,6 +709,9 @@ context = "model-context-protocol"
 definition = "A client still learns its server's era: the pinned revision's, or legacy, the `initialize`-based revisions up to 2025-11-25."
 section = "one-client-per-server"
 example = "connect-two-servers"
+
+[concepts.relations]
+prerequisite-of = ["dual-era"]
 
 [[concepts]]
 id = "application-driven"
@@ -693,3 +763,7 @@ context = "model-context-protocol"
 definition = "a dual-era server, which serves both eras, on the same endpoint or in the same process"
 section = "serve-both-revisions"
 example = "serve-two-revisions"
+
+[concepts.relations]
+broader = ["server"]
+implemented-by = [{ to = "mcp", versions = ">=2.0" }]
