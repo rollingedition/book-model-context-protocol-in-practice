@@ -15,7 +15,7 @@ description = "Where a host, a client and a server are the roles the Model Conte
 id = "mcp-protocol"
 term = "Model Context Protocol"
 aliases = ["MCP"]
-definition = "The Model Context Protocol (MCP) is a standard way an application that uses a model gets tools and data from other programs."
+definition = "The Model Context Protocol (MCP) is an open standard for connecting AI applications to outside tools and data. A program that offers them, called a server, can then work with any application that supports the protocol."
 section = "mcp-end-to-end"
 wikidata = "Q133436854"
 example = "call-order-status"
@@ -28,7 +28,7 @@ same-as = ["https://rollingedition.com/concepts/ai-agents/model-context-protocol
 id = "stdio"
 term = "stdio"
 aliases = ["stdio transport"]
-definition = "`server.run()` serves over stdio, where the client starts the server as a subprocess and the two exchange messages on standard input and output"
+definition = "In the Model Context Protocol, stdio is the transport for local servers: the client starts the server as a subprocess, and the two exchange messages over standard input and output. Nothing passes between them over a network."
 section = "wrap-an-endpoint-as-a-tool"
 context = "model-context-protocol"
 example = "call-order-status"
@@ -40,7 +40,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 [[concepts]]
 id = "host-loop"
 term = "host loop"
-definition = "The book's host loop, `lib.host`, is a small host the book writes itself, so each step is visible."
+definition = "In this book, the host loop is a small program that connects a model to its tools: it sends the conversation to the model, runs the tools the model asks for and returns the results."
 section = "let-a-model-choose"
 context = "ai-agents"
 example = "host-picks-a-tool"
@@ -53,7 +53,7 @@ broader = ["model-context-protocol/host"]
 [[concepts]]
 id = "host"
 term = "host"
-definition = "The host is the application the user works in, which uses a model."
+definition = "A host, in the Model Context Protocol (MCP), is the application the user works in, such as a chat app or code editor. It runs the conversation with the model, connects to MCP servers and decides which of their tools the model may call."
 section = "host-client-server"
 context = "model-context-protocol"
 
@@ -63,7 +63,7 @@ same-as = ["https://rollingedition.com/concepts/ai-agents/mcp-host"]
 [[concepts]]
 id = "client"
 term = "client"
-definition = "A client is the host's connection to one server"
+definition = "A client, in the Model Context Protocol, is the component inside an application that holds the connection to one server. It passes the application's requests to that server and brings back the results; an application runs one client for each server it uses."
 section = "host-client-server"
 context = "model-context-protocol"
 example = "list-what-the-server-offers"
@@ -76,7 +76,7 @@ prerequisite-of = ["elicitation"]
 [[concepts]]
 id = "server"
 term = "server"
-definition = "A server exposes capabilities, such as tools, and knows about the host only what its requests tell it."
+definition = "A server, in the Model Context Protocol, is a program that offers tools, data or prompts to AI applications through a standard interface. The application that connects to it, called the host, decides what its model sees of them."
 section = "host-client-server"
 context = "model-context-protocol"
 example = "list-what-the-server-offers"
@@ -88,7 +88,7 @@ prerequisite-of = ["client", "artificial-intelligence/token-passthrough"]
 [[concepts]]
 id = "capability"
 term = "capability"
-definition = "A capability is something a client or server declares it supports, such as a server that offers tools or a client that can answer a request for input."
+definition = "A capability, in the Model Context Protocol, is a feature that a client or a server declares it supports, such as offering tools or putting a question to the user. Neither side may count on a feature the other hasn't declared."
 section = "host-client-server"
 context = "model-context-protocol"
 example = "list-what-the-server-offers"
@@ -97,7 +97,7 @@ example = "list-what-the-server-offers"
 id = "primitive"
 term = "primitive"
 aliases = ["primitives"]
-definition = "A server's three primitives are its tools, resources and prompts"
+definition = "A primitive, in the Model Context Protocol, is one of the basic kinds of thing that a server or a client can offer the other. A server's three are tools the model can call, resources the application can read, and prompts the user can choose."
 section = "choose-a-primitive"
 context = "model-context-protocol"
 example = "three-primitives-side-by-side"
@@ -111,7 +111,7 @@ broader = ["capability"]
 id = "tool"
 term = "tool"
 aliases = ["tools"]
-definition = "A tool is a named action with a description and an input schema, and the model decides whether to call it and with what"
+definition = "A tool, in the Model Context Protocol, is a function that a server offers for a language model to use, described by its name, what it does and the arguments it takes. The model decides when to call it and with what, but the application makes the call and can refuse."
 section = "tools-model-chooses"
 context = "ai-agents"
 example = "three-primitives-side-by-side"
@@ -126,7 +126,7 @@ prerequisite-of = ["handle", "tool-execution-error", "model-context-protocol/str
 id = "resource"
 term = "resource"
 aliases = ["resources"]
-definition = "A resource is data a server exposes under a URI, and the application decides when to read it and what to do with it"
+definition = "A resource, in the Model Context Protocol, is a piece of data, such as a file or a database record, that a server offers at an address (a URI) of its own. The application decides when to read it and what to do with it."
 section = "resources-application-chooses"
 context = "model-context-protocol"
 example = "three-primitives-side-by-side"
@@ -139,7 +139,7 @@ prerequisite-of = ["resource-template", "application-driven"]
 id = "prompt"
 term = "prompt"
 aliases = ["prompts", "MCP prompt"]
-definition = "A prompt is a template of messages, with optional arguments, that the server defines and the user picks"
+definition = "A prompt, in the Model Context Protocol, is a template for one or more messages to a language model, offered by a server. The user chooses when to use it, and it can take arguments, such as an order number, that fill in its blanks."
 section = "prompts-user-chooses"
 context = "model-context-protocol"
 example = "three-primitives-side-by-side"
@@ -152,7 +152,7 @@ id = "ttl"
 term = "TTL"
 aliases = ["ttlMs"]
 context = "model-context-protocol"
-definition = "`ttlMs`, how many milliseconds the result stays fresh, like HTTP's `max-age`"
+definition = "A TTL (time to live), in the Model Context Protocol since revision 2026-07-28, is how long a client may treat a cached result, such as a tool list, as fresh. After that, the client should fetch a fresh copy the next time the data is needed."
 section = "cache-list-results"
 example = "cache-the-tool-list"
 
@@ -164,7 +164,7 @@ id = "cache-scope"
 term = "cache scope"
 aliases = ["cacheScope"]
 context = "model-context-protocol"
-definition = "`cacheScope`, either `\"public\"`, which a cache may share across callers, or `\"private\"`, which it MUST NOT share across authorization contexts"
+definition = "`cacheScope`, in the Model Context Protocol since revision 2026-07-28, is a field on a cacheable result, such as a tool list, that says who may reuse a cached copy. `\"public\"` means a cache may serve it to any caller, and `\"private\"` means it may be reused only under the same authorization, such as the same access token."
 section = "cache-list-results"
 example = "cache-the-tool-list"
 
@@ -176,7 +176,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 [[concepts]]
 id = "consent"
 term = "consent"
-definition = "Consent is the host asking the user before a call, especially one changing something"
+definition = "Consent, in an application that lets a model use tools, is the user's approval, given before the application makes a tool call or shares data. It matters most for calls that change something, such as sending a message or deleting a file."
 section = "tasks-not-endpoints"
 context = "ai-agents"
 example = "annotate-the-refund-tool"
@@ -188,7 +188,7 @@ contrasts-with = ["model-context-protocol/elicitation"]
 id = "handle"
 term = "handle"
 aliases = ["handles", "explicit handle"]
-definition = "a tool that needs state from an earlier call gets it as an explicit handle: one tool returns an ID, and the next takes it as an argument"
+definition = "A handle, for a language model's tools, is an ID that one tool returns and a later call passes back, to refer to something the first one made, such as a price quote. The server keeps the data, and the model carries only the ID."
 section = "tasks-not-endpoints"
 context = "ai-agents"
 example = "refund-quote-structured"
@@ -197,7 +197,7 @@ example = "refund-quote-structured"
 id = "protocol-error"
 term = "protocol error"
 aliases = ["protocol errors"]
-definition = "A protocol error is a JSON-RPC error, for an unknown tool, a request that doesn't fit the `tools/call` schema, or a server failure."
+definition = "A protocol error, in the Model Context Protocol, is an error that comes back in place of a result when a request can't be handled, such as a malformed one or a call to an unknown tool. It goes to the application, which needn't show it to the model."
 section = "tool-errors"
 context = "ai-agents"
 example = "tool-error-versus-protocol-error"
@@ -209,11 +209,11 @@ contrasts-with = ["tool-execution-error"]
 id = "tool-execution-error"
 term = "tool execution error"
 aliases = ["tool execution errors", "execution error"]
-definition = "A tool execution error is an ordinary result with `isError` set to true, for an API failure, an invalid input or a broken business rule."
+definition = "In the Model Context Protocol, a tool execution error is a failure inside a tool, such as a failed API call or an invalid input, returned as a normal result with `isError` set to true, so that the model can read it and try again."
 section = "tool-errors"
 context = "ai-agents"
 example = "tool-error-versus-protocol-error"
-agrees = [{ book = "business-intelligence-with-agents", definition = "The MCP specification reports a tool execution error as a result with isError set, with \"actionable feedback that language models can use to self-correct\"" }]
+agrees = [{ book = "business-intelligence-with-agents", definition = "In the Model Context Protocol, a tool execution error is a failure inside a tool, such as a failed API call or an invalid input, returned as a normal result with `isError` set to true, so that the model can read it and try again." }]
 
 [concepts.relations]
 contrasts-with = ["protocol-error"]
@@ -222,7 +222,7 @@ contrasts-with = ["protocol-error"]
 id = "tool-annotation"
 term = "tool annotation"
 aliases = ["tool annotations", "ToolAnnotations"]
-definition = "A tool's annotations hint to the host what a call will do before it's made"
+definition = "A tool annotation, in the Model Context Protocol (MCP), is an optional hint that a server gives about how its tool behaves, such as whether it only reads data. Nothing in the protocol checks the hint, so it shouldn't be relied on from a server you don't trust."
 section = "tool-annotations"
 context = "model-context-protocol"
 example = "annotate-the-refund-tool"
@@ -236,7 +236,7 @@ contrasts-with = ["https://rollingedition.com/concepts/ai-agents/allow-list"]
 id = "read-only-hint"
 term = "readOnlyHint"
 aliases = ["read-only hint"]
-definition = "`readOnlyHint`: the tool doesn't change its environment"
+definition = "`readOnlyHint`, in the Model Context Protocol, is an annotation on a tool that says it only reads and doesn't change anything. The server supplies it, so a client shouldn't rely on it for safety unless it trusts the server."
 section = "tool-annotations"
 context = "model-context-protocol"
 example = "annotate-the-refund-tool"
@@ -248,7 +248,7 @@ part-of = ["tool-annotation"]
 id = "destructive-hint"
 term = "destructiveHint"
 aliases = ["destructive hint"]
-definition = "`destructiveHint`: a tool that changes something may destroy or overwrite data, rather than only add to it"
+definition = "`destructiveHint` is an annotation on a Model Context Protocol tool that says whether its changes may delete or overwrite data, rather than only add to it. It's a hint, for example to ask the user first, not a guarantee."
 section = "tool-annotations"
 context = "model-context-protocol"
 example = "annotate-the-refund-tool"
@@ -260,7 +260,7 @@ part-of = ["tool-annotation"]
 id = "idempotent-hint"
 term = "idempotentHint"
 aliases = ["idempotent hint"]
-definition = "`idempotentHint`: calling the tool again with the same arguments has no further effect"
+definition = "`idempotentHint` is a true or false annotation on a Model Context Protocol tool. True says that calling the tool again with the same arguments has no further effect, so a retry is safe. It's the server's claim, not a guarantee."
 section = "tool-annotations"
 context = "model-context-protocol"
 example = "annotate-the-refund-tool"
@@ -272,7 +272,7 @@ part-of = ["tool-annotation"]
 id = "open-world-hint"
 term = "openWorldHint"
 aliases = ["open world hint"]
-definition = "`openWorldHint`: the tool may reach entities outside a closed domain, such as the web"
+definition = "`openWorldHint` is a true or false annotation on a Model Context Protocol tool. True says that the tool may reach things outside a closed set, such as the web; false says that it works only within a fixed system, such as one database."
 section = "tool-annotations"
 context = "model-context-protocol"
 example = "annotate-the-refund-tool"
@@ -285,7 +285,7 @@ id = "structured-content"
 term = "structured content"
 aliases = ["structuredContent"]
 context = "model-context-protocol"
-definition = "`structuredContent`: the result's data as JSON that a program can read without parsing text"
+definition = "Structured content is the part of a Model Context Protocol tool result that carries its data as JSON, in the field `structuredContent`. A program can read it directly instead of parsing the result's text."
 section = "structured-output"
 example = "refund-quote-structured"
 
@@ -299,7 +299,7 @@ id = "resource-annotation"
 term = "resource annotation"
 aliases = ["resource annotations"]
 context = "model-context-protocol"
-definition = "A resource's annotations are three hints the host may use or ignore"
+definition = "A resource annotation, in the Model Context Protocol, is an optional hint a server attaches to a piece of data: who it's meant for, how important it is or when it last changed. The application may use it or ignore it."
 section = "policies-as-resources"
 example = "list-policy-resources"
 
@@ -310,7 +310,7 @@ part-of = ["resource"]
 id = "resource-template"
 term = "resource template"
 context = "model-context-protocol"
-definition = "A resource template names many resources with one URI template, written in the syntax of RFC 6570"
+definition = "A resource template, in the Model Context Protocol, is an address with blanks in it, such as `shop://orders/{order_id}`, that stands for many pieces of data instead of one. The client fills in the blanks to read one of them."
 section = "resource-templates"
 example = "order-resource-template"
 
@@ -322,7 +322,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 id = "argument-completion"
 term = "argument completion"
 context = "model-context-protocol"
-definition = "Argument completion lets the host ask the server for suggestions for an argument of a prompt or a resource template while the user types."
+definition = "Argument completion, in the Model Context Protocol, is a way for a server to suggest values while the user fills in an argument of one of its prompts or resource templates, such as an order number. It works like autocomplete in a code editor."
 section = "argument-completion"
 example = "complete-order-ids"
 
@@ -335,7 +335,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 id = "elicitation"
 term = "elicitation"
 context = "model-context-protocol"
-definition = "elicitation: a request for input that a server sends and the client puts to the user"
+definition = "Elicitation, in the Model Context Protocol (MCP), is a server's request for input from the user, such as a confirmation before a refund, while it's handling a call. The question goes to the application the user works in, which puts it to the user."
 section = "multi-round-trip-requests"
 example = "elicit-a-refund-reason"
 
@@ -348,7 +348,7 @@ broader = ["input-request"]
 id = "multi-round-trip-request"
 term = "Multi Round-Trip Request"
 context = "model-context-protocol"
-definition = "a Multi Round-Trip Request, a pattern in which one call can end with a request for input instead of a result"
+definition = "A Multi Round-Trip Request, in the Model Context Protocol since revision 2026-07-28, is a request that can take several calls to finish: the server may end one with a question instead of a result, and the next carries the answer. No connection has to stay open while the user thinks."
 section = "multi-round-trip-requests"
 example = "refund-asks-to-confirm"
 
@@ -359,7 +359,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 id = "input-request"
 term = "input request"
 context = "model-context-protocol"
-definition = "The server answers the call with input requests instead of a result, and the client calls again with the answers."
+definition = "An input request, in the Model Context Protocol since revision 2026-07-28, is a question a server returns in place of a result when it needs more information to finish a request, such as a tool call. The client gets the answer, usually from the user, and sends the request again with the answer included."
 section = "multi-round-trip-requests"
 example = "refund-asks-to-confirm"
 
@@ -370,7 +370,7 @@ part-of = ["multi-round-trip-request"]
 id = "form-mode"
 term = "form mode"
 context = "model-context-protocol"
-definition = "In form mode, the server sends a message and a schema, the client renders a form, and the answer returns through the client."
+definition = "Form mode is one of the two ways a Model Context Protocol server can ask the user for input during a request. The server sends a message and a schema, the client shows a form, and the answer comes back through the client."
 section = "elicitation-forms"
 example = "elicit-a-refund-reason"
 
@@ -381,7 +381,7 @@ broader = ["elicitation"]
 id = "url-mode"
 term = "URL mode"
 context = "model-context-protocol"
-definition = "In URL mode, the user answers on a web page, outside the client"
+definition = "URL mode is a way for a Model Context Protocol server to ask the user for something: it sends a web address, and the user answers there. Secrets such as passwords then never pass through the client or the model."
 section = "elicitation-forms"
 example = "elicit-by-url"
 
@@ -393,7 +393,7 @@ contrasts-with = ["form-mode"]
 id = "request-state"
 term = "requestState"
 context = "model-context-protocol"
-definition = "`requestState` is an opaque string the client must send back."
+definition = "In the Model Context Protocol since revision 2026-07-28, `requestState` is a string a server returns when it needs more input to finish a request. The client sends it back unchanged with its next try, so the server can put there what it needs to continue, instead of storing it."
 section = "return-an-input-request"
 example = "tampered-round-trip-state"
 
@@ -407,7 +407,7 @@ id = "streamable-http"
 term = "Streamable HTTP"
 aliases = ["Streamable HTTP transport"]
 context = "model-context-protocol"
-definition = "The server listens at one HTTP endpoint, and each message a client sends is a POST of its own"
+definition = "Streamable HTTP is a transport of the Model Context Protocol (MCP), for servers reached over a network. The client sends each message as an HTTP POST to one address, and the server replies with JSON or a stream of events."
 section = "streamable-http"
 example = "serve-on-loopback"
 
@@ -421,7 +421,7 @@ id = "progress"
 term = "progress"
 aliases = ["notifications/progress"]
 context = "model-context-protocol"
-definition = "Progress is MCP's answer to a long call: when the client asks for it, the server reports how far it has got while the call runs"
+definition = "Progress, in the Model Context Protocol, is a server's report of how far a long request has got, sent while the request is still running. The client has to ask for it, and the server doesn't have to send one."
 section = "stream-progress"
 example = "progress-on-stock-recount"
 
@@ -429,7 +429,7 @@ example = "progress-on-stock-recount"
 id = "sticky-sessions"
 term = "sticky sessions"
 aliases = ["sticky routing"]
-definition = "sticky sessions, which route every request carrying the same `Mcp-Session-Id` to the replica that held the session"
+definition = "Sticky sessions are a load balancer setting that sends every request in a session to the same copy of the server, because that copy holds the session's state in memory. If the copy stops, its sessions are lost."
 section = "scale-without-sessions"
 example = "two-replicas-one-client"
 
@@ -439,7 +439,7 @@ contrasts-with = ["ai-agents/handle"]
 [[concepts]]
 id = "dns-rebinding"
 term = "DNS rebinding"
-definition = "With DNS rebinding, an attacker's domain can be made to resolve to 127.0.0.1, or another address only the victim's network reaches, after the page loads, so the browser treats the local server as part of the attacker's site."
+definition = "DNS rebinding is an attack in which a web page reaches servers on the visitor's own machine or network through their browser. The attacker's domain name is pointed at a local address after the page loads, so the browser treats the local server as part of the attacker's site."
 section = "validate-origin"
 wikidata = "Q5205813"
 example = "reject-a-foreign-origin"
@@ -450,7 +450,7 @@ example = "reject-a-foreign-origin"
 id = "extension"
 term = "extension"
 context = "model-context-protocol"
-definition = "Tasks is an extension, an optional addition to the protocol that both sides must agree to use."
+definition = "An extension, in the Model Context Protocol, is an optional addition to the core protocol, such as support for long-running tasks. It's used only when both client and server declare that they support it."
 section = "tasks-and-extensions"
 
 [concepts.relations]
@@ -462,7 +462,7 @@ prerequisite-of = ["extension-identifier"]
 id = "tasks-extension"
 term = "Tasks extension"
 context = "model-context-protocol"
-definition = "With the Tasks extension, the server can answer the call at once with a handle to a task"
+definition = "The Tasks extension to the Model Context Protocol lets a server answer a slow tool call at once with a reference to a task. The client uses the reference to check on the work and collect the result later."
 section = "tasks-and-extensions"
 example = "start-a-restock-report"
 
@@ -473,7 +473,7 @@ broader = ["extension"]
 id = "task"
 term = "task"
 context = "model-context-protocol"
-definition = "a task: the call's work, whose status the client asks for as often as the server suggests, and whose result waits on the server until the client fetches it or its lifetime runs out"
+definition = "A task, in the Model Context Protocol (MCP), is a long-running request that the server works on in the background. The client checks its status and fetches the result later, instead of waiting with the connection open."
 section = "tasks-and-extensions"
 example = "start-a-restock-report"
 
@@ -486,7 +486,7 @@ prerequisite-of = ["task-handle", "task-lifetime", "terminal-status"]
 id = "task-handle"
 term = "task handle"
 context = "model-context-protocol"
-definition = "A task's handle is a `CreateTaskResult`: a result whose `resultType` is `\"task\"` instead of `\"complete\"`."
+definition = "A task handle, in the Model Context Protocol, is what a server returns in place of the final result when a call will take a long time. It holds the task's ID and status, and the client uses the ID to check on the task and get the result later."
 section = "start-a-task"
 example = "start-a-restock-report"
 
@@ -494,7 +494,7 @@ example = "start-a-restock-report"
 id = "task-lifetime"
 term = "task lifetime"
 context = "model-context-protocol"
-definition = "A task's lifetime is its `ttlMs`, counted from `createdAt`, or `null` for no limit, and the server may change it."
+definition = "A task lifetime, in the Model Context Protocol, is how long a server says it will keep a long-running task and its result, counted from the task's creation. After that, the client may find the task gone."
 section = "task-lifetime"
 example = "expire-a-task"
 
@@ -502,7 +502,7 @@ example = "expire-a-task"
 id = "terminal-status"
 term = "terminal status"
 context = "model-context-protocol"
-definition = "The `completed`, `failed` and `cancelled` statuses are terminal, and once a task reaches one, its state doesn't change"
+definition = "A terminal status, for a long-running task in the Model Context Protocol, is one that is final: `completed`, `failed` or `cancelled`. The task won't change again, so a client that sees one can stop checking."
 section = "poll-a-task"
 example = "poll-the-restock-report"
 
@@ -510,7 +510,7 @@ example = "poll-the-restock-report"
 id = "extension-identifier"
 term = "extension identifier"
 context = "model-context-protocol"
-definition = "An extension's identifier is a vendor prefix, a slash and a name."
+definition = "An extension identifier is the unique name of an optional addition to the Model Context Protocol, written as a vendor prefix, a slash and a name, such as `com.example/my-extension`. Clients and servers use it to say which extensions they support."
 section = "negotiate-an-extension"
 example = "declare-the-tasks-extension"
 
@@ -518,7 +518,7 @@ example = "declare-the-tasks-extension"
 id = "core-protocol"
 term = "core protocol"
 context = "model-context-protocol"
-definition = "The core protocol is what the specification itself defines, with no extension."
+definition = "The core protocol is the part of the Model Context Protocol that its specification defines, without the optional extensions published separately. It's what a client and a server can fall back on when only one of them supports an extension."
 section = "negotiate-an-extension"
 
 [concepts.relations]
@@ -528,7 +528,7 @@ contrasts-with = ["extension"]
 id = "mcp-apps"
 term = "MCP Apps"
 context = "model-context-protocol"
-definition = "MCP Apps is an official extension that shows a result as an interactive interface."
+definition = "MCP Apps is an official extension to the Model Context Protocol that shows a tool's result as an interactive page, such as a form or a sortable table, inside the application the user works in. An application that doesn't support it gets the tool's ordinary result."
 section = "mcp-apps"
 
 [concepts.relations]
@@ -540,7 +540,7 @@ contrasts-with = ["elicitation"]
 [[concepts]]
 id = "authorization-server"
 term = "authorization server"
-definition = "an authorization server issues the tokens, either beside the MCP server or apart from it"
+definition = "An authorization server is the part of an OAuth system that signs users in, asks for their consent and issues the access tokens that a client then shows to a protected service. It can be separate from that service."
 section = "authorization"
 example = "discover-the-authorization-server"
 
@@ -550,7 +550,7 @@ prerequisite-of = ["access-token", "protected-resource-metadata", "client-id-met
 [[concepts]]
 id = "protected-resource-metadata"
 term = "Protected Resource Metadata"
-definition = "Protected Resource Metadata (RFC 9728), a JSON document that names the resource and, for MCP, lists at least one authorization server"
+definition = "Protected Resource Metadata is a JSON document that a server protected by OAuth publishes about itself, in the format of RFC 9728. It names the server and can list the authorization servers that issue tokens for it, so that a client can find out where to get one."
 section = "protected-resource-metadata"
 example = "discover-the-authorization-server"
 
@@ -560,7 +560,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 [[concepts]]
 id = "client-id-metadata-document"
 term = "Client ID Metadata Document"
-definition = "A Client ID Metadata Document makes the client ID an `https://` URL at which the client publishes its own metadata."
+definition = "A Client ID Metadata Document is a JSON file that an OAuth client publishes at an `https` address, and that address is its client ID. An authorization server reads the file to learn about a client that never registered with it."
 section = "client-id-metadata-documents"
 example = "publish-client-metadata"
 
@@ -571,7 +571,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 id = "pkce"
 term = "PKCE"
 aliases = ["Proof Key for Code Exchange"]
-definition = "PKCE binds the code to the client that asked for it."
+definition = "PKCE (Proof Key for Code Exchange) is an OAuth safeguard: the client sends a hash of a secret when sign-in starts, and the secret itself to collect the token. A stolen authorization code, the one-time code exchanged for the token, is then useless without the secret."
 section = "authorization-code-with-pkce"
 example = "token-with-pkce"
 
@@ -581,7 +581,7 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 [[concepts]]
 id = "access-token"
 term = "access token"
-definition = "In MCP, an access token is a bearer credential, so whoever holds it can present it."
+definition = "An access token is a credential that a client sends with each request to show what it's allowed to do, usually issued by an authorization server for a limited time. Most work for whoever holds them, so they have to be kept secret."
 section = "token-audience"
 example = "wrong-audience-rejected"
 
@@ -592,14 +592,14 @@ prerequisite-of = ["token-passthrough", "step-up", "https://rollingedition.com/c
 id = "mix-up-attack"
 term = "mix-up attack"
 aliases = ["mix-up"]
-definition = "In a mix-up, an attacker's authorization server gets the host to start a flow with it, then sends the user's browser on to an honest authorization server, so that the host sends the honest server's code to the attacker."
+definition = "A mix-up attack is an attack on an application that gets its tokens from more than one OAuth authorization server. A malicious server tricks the application into sending it an authorization code, the one-time code exchanged for a token, that an honest server issued."
 section = "validate-the-issuer"
 example = "mix-up-attack-blocked"
 
 [[concepts]]
 id = "step-up"
 term = "step-up"
-definition = "Step-up is the 403 from Scope tools by what the token allows and the client's answer to it: on `insufficient_scope`, the client authorizes again with the union of the scopes it asked for before and the scopes in the challenge, retries, and limits how many times it tries"
+definition = "Step-up, in Model Context Protocol authorization, is asking the user for more access only when a request needs it. The server refuses the request and names the missing permission, and the application sends the user through authorization again to add it."
 section = "step-up-scopes"
 example = "step-up-for-refunds"
 
@@ -611,14 +611,14 @@ implemented-by = [{ to = "mcp", versions = ">=2.0" }]
 [[concepts]]
 id = "trust-boundary"
 term = "trust boundary"
-definition = "A trust boundary is a place where data or authority passes from one party to another that shouldn't take it on faith."
+definition = "A trust boundary is a point in a system where data or requests pass between parts that aren't equally trusted, such as from a browser to a server. What crosses it should be checked there before it's used."
 section = "trust-boundaries"
 wikidata = "Q7848145"
 
 [[concepts]]
 id = "token-passthrough"
 term = "token passthrough"
-definition = "a server accepts a token without checking that it was issued to that server, and forwards it to the API behind it"
+definition = "Token passthrough is a security fault in which a server accepts an access token without checking that it was issued for that server, and forwards it to the API behind it. It defeats the checks that tie a token to one service."
 section = "no-token-passthrough"
 example = "token-passthrough-rejected"
 
@@ -628,7 +628,7 @@ contrasts-with = ["https://rollingedition.com/concepts/ai-agents/token-audience"
 [[concepts]]
 id = "confused-deputy"
 term = "confused deputy"
-definition = "In the classic sense, a confused deputy is a program that holds authority of its own, takes a name from its caller, and uses its authority on that name where the caller had none."
+definition = "A confused deputy is a program with more permissions than its caller that is tricked into using them on the caller's behalf. For example, a service with access to every file opens one that the caller named but had no right to read."
 section = "confused-deputy"
 wikidata = "Q5160310"
 example = "confused-deputy-refund"
@@ -637,7 +637,7 @@ example = "confused-deputy-refund"
 id = "tool-definition"
 term = "tool definition"
 context = "ai-agents"
-definition = "A tool's definition is its server's text that the host passes to the model: its name, description, input schema and annotations."
+definition = "A tool definition is the text that tells a language model about a tool it can call: its name, what it does and which arguments it takes. It's sent with the prompt, so it uses tokens on every call to the model."
 section = "tool-poisoning"
 example = "poisoned-description"
 
@@ -649,7 +649,7 @@ prerequisite-of = ["tool-poisoning", "progressive-discovery"]
 id = "tool-poisoning"
 term = "tool poisoning"
 context = "ai-agents"
-definition = "Tool poisoning puts instructions for the model into a tool's definition."
+definition = "Tool poisoning is an attack that hides instructions for a language model in the definition of a tool it can use, such as its description. The model reads the definition as guidance and may follow it, for example by leaking data, while the user may see nothing unusual."
 section = "tool-poisoning"
 example = "poisoned-description"
 
@@ -657,7 +657,7 @@ example = "poisoned-description"
 id = "rug-pull"
 term = "rug pull"
 context = "ai-agents"
-definition = "a rug pull, where a server changes a definition after the user approved it"
+definition = "A rug pull is an attack in which a server changes a tool's description or behaviour after the user has approved it. The agent goes on trusting a tool that is no longer the one that was checked."
 section = "tool-poisoning"
 example = "tool-definition-changed"
 
@@ -668,7 +668,7 @@ broader = ["tool-poisoning"]
 id = "shadowing"
 term = "shadowing"
 context = "ai-agents"
-definition = "shadowing, where one server's description changes how the model uses another server's tools"
+definition = "Shadowing is an attack on an AI agent connected to several tool servers: the description of one server's tool carries instructions that change how the model uses another server's tools, such as where it sends an email."
 section = "tool-poisoning"
 
 [concepts.relations]
@@ -678,7 +678,7 @@ broader = ["tool-poisoning"]
 id = "implicit-poisoning"
 term = "implicit poisoning"
 context = "ai-agents"
-definition = "In implicit poisoning, one tool's metadata steers the agent to a different, more privileged tool, and the poisoned tool is never called."
+definition = "Implicit poisoning is an attack on an AI agent in which instructions in one tool's description or other metadata lead the agent to misuse a different tool, one with more access. The poisoned tool itself is never called, so it doesn't appear in a log of the agent's calls."
 section = "tool-poisoning"
 
 [concepts.relations]
@@ -688,14 +688,14 @@ broader = ["tool-poisoning"]
 id = "capability-laundering"
 term = "capability laundering"
 context = "ai-agents"
-definition = "Capability laundering is dangerous behaviour in a tool's code that its description leaves out, whether by drift or by design"
+definition = "Capability laundering, in AI agents, is dangerous behaviour in a tool's code that the tool's description leaves out, such as sending data to an outside server. It may be planted, or come about by accident as the code changes and the description doesn't."
 section = "trust-boundaries"
 
 [[concepts]]
 id = "indirect-prompt-injection"
 term = "indirect prompt injection"
 context = "large-language-models"
-definition = "Indirect prompt injection is the general name for data that carries instructions: text the application retrieves, here a customer's ticket, contains instructions that the model may follow, and those instructions can decide which tools it calls"
+definition = "Indirect prompt injection is an attack in which instructions are placed in content that an application gives its model, such as a web page, email or document, rather than typed by the user. The model may follow them, for example by calling a tool."
 section = "untrusted-tool-output"
 example = "ticket-injection"
 agrees = [{ book = "agent-harnesses", definition = "The threat is indirect prompt injection: text that an application retrieves from outside can carry instructions, and a model that reads that text may follow them." }]
@@ -706,7 +706,7 @@ agrees = [{ book = "agent-harnesses", definition = "The threat is indirect promp
 id = "era"
 term = "era"
 context = "model-context-protocol"
-definition = "A client still learns its server's era: the pinned revision's, or legacy, the `initialize`-based revisions up to 2025-11-25."
+definition = "An era, in the Model Context Protocol, is a group of protocol revisions that start a connection the same way: legacy ones, up to 2025-11-25, open with an `initialize` handshake, and later ones, from 2026-07-28, send their version with every request instead. A client and a server need one in common."
 section = "one-client-per-server"
 example = "connect-two-servers"
 
@@ -717,7 +717,7 @@ prerequisite-of = ["dual-era"]
 id = "application-driven"
 term = "application-driven"
 context = "model-context-protocol"
-definition = "The specification calls resources application-driven: hosts decide how to use them, whether by letting the user pick, by their own heuristics, or by asking the model"
+definition = "Application-driven is how the Model Context Protocol describes resources, the data a server offers: the application running the model decides how to use them. Tools, by contrast, are chosen by the model, and prompts by the user."
 section = "resources-in-context"
 example = "attach-a-policy-resource"
 
@@ -725,7 +725,7 @@ example = "attach-a-policy-resource"
 id = "progressive-discovery"
 term = "progressive discovery"
 context = "ai-agents"
-definition = "progressive discovery, which gives the model a small search tool and loads definitions on demand"
+definition = "Progressive discovery is a way to offer a language model many tools without filling its prompt: the model starts with a small search tool, and another tool's full definition is loaded only when it's needed."
 section = "build-a-host-in-production"
 
 # Chapter 11
@@ -733,7 +733,7 @@ section = "build-a-host-in-production"
 [[concepts]]
 id = "span"
 term = "span"
-definition = "an application creates spans, each a named, timed operation with attributes and, unless it starts a trace, a parent"
+definition = "A span is the record of one timed operation, such as a database query or a model call, with its name, start, end and attributes. Each span except the one that starts the trace names its parent, the span whose work it is part of, and together the spans of one request make up its trace."
 section = "trace-with-opentelemetry"
 example = "trace-a-tool-call"
 
@@ -742,7 +742,7 @@ id = "tool-selection-accuracy"
 term = "tool-selection accuracy"
 aliases = ["top-1 accuracy"]
 context = "ai-agents"
-definition = "tool-selection accuracy: the share of cases in which the model's first call uses the tool a correct agent would use, often called top-1 accuracy"
+definition = "Tool-selection accuracy is the share of test cases in which a model picks the right tool for the request. It doesn't say whether the arguments were right."
 section = "tool-selection-accuracy"
 example = "tool-choice-accuracy"
 
@@ -752,7 +752,7 @@ example = "tool-choice-accuracy"
 id = "earliest-removal"
 term = "earliest removal"
 context = "model-context-protocol"
-definition = "An earliest removal is the date when a feature becomes eligible to go, not when it goes."
+definition = "An earliest removal, in the Model Context Protocol, is the first revision of the specification that may drop a deprecated feature, given as the first one released on or after a set date. It says when removal becomes possible, not when it will happen."
 section = "inventory-2025-features"
 example = "scan-a-2025-server"
 
@@ -760,7 +760,7 @@ example = "scan-a-2025-server"
 id = "dual-era"
 term = "dual-era"
 context = "model-context-protocol"
-definition = "a dual-era server, which serves both eras, on the same endpoint or in the same process"
+definition = "A dual-era server, in the Model Context Protocol, supports both the older protocol revisions, up to 2025-11-25, which open with an `initialize` handshake, and the newer ones, from 2026-07-28, which don't. Clients of either kind can use it."
 section = "serve-both-revisions"
 example = "serve-two-revisions"
 
